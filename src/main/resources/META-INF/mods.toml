@@ -1,0 +1,9 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="bytecompanion"
+version="0.2.1"
+displayName="MrBeast AI Companion"
+description='''A human-like Minecraft companion prototype named BYTE.'''

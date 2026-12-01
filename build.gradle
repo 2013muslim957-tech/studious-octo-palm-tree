@@ -1,0 +1,29 @@
+plugins {
+    id 'eclipse'
+    id 'maven-publish'
+     id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+group = 'com.bytecompanion'
+version = '0.4.0'
+base { archivesName = 'mrbeast_ai_companion' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.console.level', 'debug'
+            mods { bytecompanion { source sourceSets.main } }
+        }
+        client {}
+        server { args '--nogui' }
+    }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'
+}
+
+tasks.named('jar', Jar).configure { finalizedBy 'reobfJar' }
